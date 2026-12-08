@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart College Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">SC</div>
+      <p class="eyebrow">SMART CAMPUS PLATFORM</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to your college workspace.</p>
+      <form id="loginForm">
+        <label>Username<input name="username" autocomplete="username" required placeholder="Enter username"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+        <button class="primary full" type="submit">Sign in</button>
+        <p id="loginError" class="error"></p>
+      </form>
+      <p class="tiny muted">Create your administrator account during installation. No default password is provided.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">SC</div><div><strong>SmartCampus</strong><span>Management Suite</span></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <div class="side-label">MANAGEMENT</div>
+      <nav id="moduleNav"></nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><div class="avatar" id="userInitials">AD</div><div><strong id="sideUser">Administrator</strong><span id="sideRole">Admin</span></div></div>
+        <button id="logoutBtn" class="logout">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">COLLEGE ADMINISTRATION</span><h2 id="pageTitle">Dashboard</h2></div>
+        <div class="top-actions"><span class="date-pill" id="today"></span><div class="avatar" id="topInitials">AD</div></div>
+      </header>
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><p class="eyebrow light">OVERVIEW</p><h1>Good day, <span id="welcomeName">Administrator</span></h1><p>Here is what is happening across your campus.</p></div><div class="welcome-icon">✦</div></div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="dashboard-grid">
+          <div class="panel"><div class="panel-head"><div><h3>Recently added students</h3><p class="muted">Latest student registrations</p></div><button class="text-btn" data-goto="students">View students →</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Admission no.</th><th>Program</th><th>Added</th></tr></thead><tbody id="recentStudents"><tr><td colspan="4" class="empty">Sign in and connect the database to view records.</td></tr></tbody></table></div></div>
+          <div class="panel insight"><div class="panel-head"><div><h3>AI Intelligence Center</h3><p class="muted">Ask your campus assistant</p></div><span class="ai-tag">✦ AI</span></div><div class="ai-note">Your AI assistant can be connected to an approved provider after configuring API credentials and data policies.</div><form id="aiForm"><textarea id="aiPrompt" placeholder="Ask a general college operations question..." rows="3"></textarea><button class="primary" type="submit">Ask assistant</button></form><div id="aiAnswer" class="ai-answer"></div></div>
+        </div>
+      </section>
+      <section id="modulePage" class="page hidden">
+        <div class="module-toolbar"><div><p class="muted" id="moduleDescription">Manage college records</p></div><div class="toolbar-actions"><input id="searchInput" class="search" placeholder="Search records..."><button class="primary" id="addRecordBtn">＋ Add record</button></div></div>
+        <div class="panel"><div class="table-wrap"><table><thead id="recordHead"></thead><tbody id="recordBody"></tbody></table></div><div class="table-footer" id="tableFooter"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="recordDialog" class="modal">
+    <form id="recordForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">RECORD MANAGEMENT</p><h2 id="dialogTitle">Add record</h2></div><button type="button" class="icon-btn" id="closeDialog">×</button></div>
+      <div id="formFields" class="form-grid"></div>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save record</button></div>
+      <p id="formError" class="error"></p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="modules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

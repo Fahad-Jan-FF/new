@@ -1,0 +1,192 @@
+CREATE DATABASE IF NOT EXISTS smart_college_cms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE smart_college_cms;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(80) NOT NULL UNIQUE,
+  full_name VARCHAR(160) NOT NULL,
+  email VARCHAR(160),
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','principal','hod','accountant','admission_officer','teacher','student','parent','librarian','hr_manager','transport_manager') NOT NULL DEFAULT 'admin',
+  status ENUM('active','inactive') NOT NULL DEFAULT 'active',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NULL,
+  action VARCHAR(80) NOT NULL,
+  entity VARCHAR(80),
+  entity_id BIGINT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+
+CREATE TABLE IF NOT EXISTS `students` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `admission_no` TEXT NULL, `first_name` TEXT NULL, `last_name` TEXT NULL, `gender` TEXT NULL, `date_of_birth` TEXT NULL, `phone` TEXT NULL, `email` TEXT NULL, `department` TEXT NULL, `program` TEXT NULL, `semester` TEXT NULL, `section` TEXT NULL, `admission_date` DATE NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `teachers` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `employee_no` TEXT NULL, `first_name` TEXT NULL, `last_name` TEXT NULL, `qualification` TEXT NULL, `specialization` TEXT NULL, `phone` TEXT NULL, `email` TEXT NULL, `department` TEXT NULL, `joining_date` DATE NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `departments` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `name` TEXT NULL, `code` TEXT NULL, `hod_name` TEXT NULL, `description` TEXT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `programs` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `name` TEXT NULL, `code` TEXT NULL, `department` TEXT NULL, `duration` TEXT NULL, `total_semesters` INT NULL, `description` TEXT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `subjects` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `name` TEXT NULL, `code` TEXT NULL, `program` TEXT NULL, `semester` TEXT NULL, `credit_hours` INT NULL, `teacher_name` TEXT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `classes` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `name` TEXT NULL, `program` TEXT NULL, `semester` TEXT NULL, `section` TEXT NULL, `room` TEXT NULL, `capacity` INT NULL, `class_teacher` TEXT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `admissions` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `application_no` TEXT NULL, `applicant_name` TEXT NULL, `father_name` TEXT NULL, `phone` TEXT NULL, `email` TEXT NULL, `program` TEXT NULL, `applied_on` TEXT NULL, `decision` TEXT NULL, `remarks` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `attendance` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `record_date` DATE NULL, `student_id` TEXT NULL, `student_name` TEXT NULL, `class_name` TEXT NULL, `subject` TEXT NULL, `status` TEXT NULL, `marked_by` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `timetables` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `day_name` TEXT NULL, `start_time` TEXT NULL, `end_time` TEXT NULL, `program` TEXT NULL, `semester` TEXT NULL, `section` TEXT NULL, `subject` TEXT NULL, `teacher` TEXT NULL, `room` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `exams` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `exam_name` TEXT NULL, `exam_type` TEXT NULL, `program` TEXT NULL, `semester` TEXT NULL, `subject` TEXT NULL, `exam_date` DATE NULL, `total_marks` INT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `results` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `student_id` TEXT NULL, `student_name` TEXT NULL, `subject` TEXT NULL, `exam_name` TEXT NULL, `obtained_marks` INT NULL, `total_marks` INT NULL, `grade` TEXT NULL, `remarks` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `assignments` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `title` TEXT NULL, `subject` TEXT NULL, `teacher` TEXT NULL, `program` TEXT NULL, `due_date` DATE NULL, `total_marks` INT NULL, `description` TEXT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `fees` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `student_id` TEXT NULL, `student_name` TEXT NULL, `fee_month` TEXT NULL, `fee_type` TEXT NULL, `amount` DECIMAL(12,2) NULL, `due_date` DATE NULL, `paid_amount` DECIMAL(12,2) NULL, `payment_status` TEXT NULL, `receipt_no` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `transactions` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `transaction_date` DATE NULL, `type` TEXT NULL, `category` TEXT NULL, `description` TEXT NULL, `amount` DECIMAL(12,2) NULL, `payment_method` TEXT NULL, `reference_no` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `employees` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `employee_no` TEXT NULL, `name` TEXT NULL, `designation` TEXT NULL, `department` TEXT NULL, `phone` TEXT NULL, `email` TEXT NULL, `joining_date` DATE NULL, `employment_status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `payroll` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `employee_no` TEXT NULL, `employee_name` TEXT NULL, `pay_month` TEXT NULL, `basic_salary` DECIMAL(12,2) NULL, `allowances` DECIMAL(12,2) NULL, `deductions` DECIMAL(12,2) NULL, `net_salary` DECIMAL(12,2) NULL, `payment_status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `leave_requests` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `employee_name` TEXT NULL, `leave_type` TEXT NULL, `from_date` DATE NULL, `to_date` DATE NULL, `reason` TEXT NULL, `approval_status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `library_books` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `accession_no` TEXT NULL, `title` TEXT NULL, `author` TEXT NULL, `publisher` TEXT NULL, `category` TEXT NULL, `isbn` TEXT NULL, `quantity` INT NULL, `available_quantity` INT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `library_loans` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `book_title` TEXT NULL, `borrower_name` TEXT NULL, `borrower_type` TEXT NULL, `issue_date` DATE NULL, `due_date` DATE NULL, `return_date` DATE NULL, `fine` DECIMAL(12,2) NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `vehicles` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `vehicle_no` TEXT NULL, `vehicle_type` TEXT NULL, `driver_name` TEXT NULL, `route_name` TEXT NULL, `capacity` INT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `hostel_rooms` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `hostel_name` TEXT NULL, `room_no` TEXT NULL, `capacity` INT NULL, `occupied` INT NULL, `monthly_fee` TEXT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `inventory` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `item_name` TEXT NULL, `category` TEXT NULL, `quantity` INT NULL, `unit` TEXT NULL, `purchase_date` DATE NULL, `supplier` TEXT NULL, `location` TEXT NULL, `condition_status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `notices` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `title` TEXT NULL, `audience` TEXT NULL, `publish_date` DATE NULL, `expiry_date` DATE NULL, `message` TEXT NULL, `status` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS `complaints` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  `ticket_no` TEXT NULL, `submitted_by` TEXT NULL, `role` TEXT NULL, `category` TEXT NULL, `subject` TEXT NULL, `description` TEXT NULL, `priority` TEXT NULL, `status` TEXT NULL, `resolution` TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
