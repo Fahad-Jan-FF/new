@@ -4,8 +4,8 @@ const path = require("path");
 function createWindow() {
   const win = new BrowserWindow({
     width: 1440,
-    height: 900,
-    minWidth: 1100,
+    height: 90,
+    minWidth: 100,
     minHeight: 700,
     backgroundColor: "#f4f7fb",
     title: "Smart College Management System",
